@@ -112,6 +112,7 @@ h1 {
   animation: ink .6s ease both;
 }
 .reveals p::before { content: "✎ "; }
+.reveals p:has(svg, img)::before { content: none; }
 
 @keyframes ink { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
 
@@ -192,6 +193,38 @@ button { font: inherit; cursor: pointer; }
 }
 
 [hidden] { display: none !important; }
+
+/* ---- Final puzzle: letter boxes ---- */
+.meta-items { margin: 6px 0 18px; }
+.meta-item { padding: 12px 0; border-bottom: 1px dashed var(--rule); }
+.meta-item:last-child { border-bottom: 0; }
+.meta-q { margin: 0 0 8px; font-size: 17px; line-height: 1.45; }
+.meta-num { font-family: "Oswald", sans-serif; font-weight: 700; color: var(--green); margin-right: 4px; }
+.boxes { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.box-word { display: inline-flex; gap: 4px; }
+.box {
+  width: 32px; height: 38px; padding: 0;
+  text-align: center; text-transform: uppercase;
+  font: 700 20px/1 "Courier Prime", monospace; color: var(--ink);
+  background: #fff; border: 2px solid var(--ink); border-radius: 3px;
+  caret-color: var(--red);
+}
+.box:focus { outline: none; border-color: var(--red); background: #fff6f6; }
+.box.circled { border-radius: 50%; border-color: var(--red); box-shadow: 0 0 0 2px rgba(192,39,45,.25); }
+.final-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.final-row .box { width: 36px; height: 44px; font-size: 22px; }
+#submit2 {
+  font-family: "Oswald", sans-serif; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  background: var(--red); color: #fff; border: 0; padding: 12px 20px;
+  border-radius: 3px; box-shadow: 0 3px 0 #8a1b20;
+}
+#submit2:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 480px) {
+  .box { width: 26px; height: 32px; font-size: 17px; }
+  .final-row .box { width: 30px; height: 38px; font-size: 19px; }
+  .box-word { gap: 3px; }
+}
 
 .intro { text-align: center; }
 .intro-text {

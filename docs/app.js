@@ -57,6 +57,107 @@
     $("hintcount").textContent = total ? `${hintsUsed}/${total} hints` : "";
   }
 
+  // ---- Letter boxes (final puzzle) ----------------------------------------
+  // One box per letter. Typing moves to the next box, Backspace on an empty box
+  // moves back, arrows move freely, and pasting fills boxes from the cursor on.
+  // `length` is a number, or an array of numbers for multi-word answers
+  // (each word gets its own group with a gap between).
+  // `circle` is the 1-based position of the circled letter across the whole answer.
+  const META_KEY = STORE_KEY + ":meta";
+  const loadMeta = () => { try { return JSON.parse(localStorage.getItem(META_KEY)) || {}; } catch { return {}; } };
+  const saveMeta = (m) => { try { localStorage.setItem(META_KEY, JSON.stringify(m)); } catch {} };
+
+  function makeBoxes(container, length, circle, saveId, label) {
+    const words = Array.isArray(length) ? length : [length];
+    const saved = (loadMeta()[saveId] || "");
+    const boxes = [];
+    container.innerHTML = "";
+    words.forEach((n, w) => {
+      const group = document.createElement("span");
+      group.className = "box-word";
+      for (let k = 0; k < n; k++) {
+        const b = document.createElement("input");
+        const pos = boxes.length + 1;
+        b.className = "box" + (pos === circle ? " circled" : "");
+        b.maxLength = 1;
+        b.inputMode = "text";
+        b.autocapitalize = "characters";
+        b.spellcheck = false;
+        b.setAttribute("aria-label", `${label}, letter ${pos}${pos === circle ? " (circled)" : ""}`);
+        b.value = saved[boxes.length] && saved[boxes.length] !== " " ? saved[boxes.length] : "";
+        group.appendChild(b);
+        boxes.push(b);
+      }
+      container.appendChild(group);
+    });
+
+    const persist = () => {
+      const m = loadMeta();
+      m[saveId] = boxes.map((b) => b.value || " ").join("");
+      saveMeta(m);
+    };
+    const clean = (s) => s.normalize("NFKD").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+
+    boxes.forEach((b, i) => {
+      b.addEventListener("input", () => {
+        const v = clean(b.value);
+        b.value = v.slice(-1);
+        if (b.value && boxes[i + 1]) boxes[i + 1].focus();
+        persist();
+      });
+      b.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !b.value && boxes[i - 1]) {
+          e.preventDefault();
+          boxes[i - 1].value = "";
+          boxes[i - 1].focus();
+          persist();
+        } else if (e.key === "ArrowLeft" && boxes[i - 1]) {
+          e.preventDefault(); boxes[i - 1].focus();
+        } else if (e.key === "ArrowRight" && boxes[i + 1]) {
+          e.preventDefault(); boxes[i + 1].focus();
+        }
+      });
+      b.addEventListener("focus", () => b.select());
+      b.addEventListener("paste", (e) => {
+        e.preventDefault();
+        const text = clean((e.clipboardData || window.clipboardData).getData("text"));
+        let j = i;
+        for (const ch of text) { if (!boxes[j]) break; boxes[j++].value = ch; }
+        (boxes[Math.min(j, boxes.length - 1)]).focus();
+        persist();
+      });
+    });
+    return boxes;
+  }
+
+  let finalBoxes = [];
+
+  function renderMeta() {
+    const wrap = $("meta");
+    wrap.innerHTML = "";
+    stage.items.forEach((it, n) => {
+      const item = document.createElement("div");
+      item.className = "meta-item";
+      const q = document.createElement("p");
+      q.className = "meta-q";
+      q.innerHTML = `<span class="meta-num">${n + 1}.</span> ${it.question}`;
+      const row = document.createElement("div");
+      row.className = "boxes";
+      item.append(q, row);
+      wrap.appendChild(item);
+      makeBoxes(row, it.length, it.circle, "item" + n, `Answer ${n + 1}`);
+    });
+    finalBoxes = makeBoxes($("final-boxes"), stage.finalLength, 0, "final", "Final answer");
+  }
+
+  function setMode(isMeta) {
+    $("meta").hidden = !isMeta;
+    $("answer-row").hidden = isMeta;
+    $("final-row").hidden = !isMeta;
+    $("order-label").textContent = isMeta ? "Final answer" : "Your order";
+    $("order-label").htmlFor = isMeta ? "" : "answer";
+  }
+
   function showStage(payload, i, animate) {
     stage = payload;
     index = i;
@@ -68,6 +169,8 @@
     $("answer").value = "";
     $("finale").hidden = true;
     $("check").hidden = false;
+    setMode(!!payload.metaKind);
+    if (payload.metaKind) renderMeta();
     render();
     if (animate) {
       const c = $("check");
@@ -121,14 +224,25 @@
   // ---- Answer submission ---------------------------------------------------
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const guess = $("answer").value;
     const fb = $("feedback");
-    $("submit").disabled = true;
+    let guess;
+    if (stage.metaKind) {
+      if (finalBoxes.some((b) => !b.value)) {
+        fb.className = "feedback bad";
+        fb.textContent = "Fill in every letter of the final answer first.";
+        return;
+      }
+      guess = finalBoxes.map((b) => b.value).join("");
+    } else {
+      guess = $("answer").value;
+      if (!guess.trim()) { $("answer").focus(); return; }
+    }
+    $("submit").disabled = $("submit2").disabled = true;
     fb.className = "feedback";
     fb.textContent = "Checking with the kitchen…";
 
     const next = await tryUnlock(HUNT.locks[index], guess);
-    $("submit").disabled = false;
+    $("submit").disabled = $("submit2").disabled = false;
 
     if (!next) {
       fb.className = "feedback bad";
@@ -186,9 +300,25 @@
 
   function reset() {
     clearProgress();
+    try { localStorage.removeItem(META_KEY); } catch {}
     answers = [];
     if (HUNT.intro) showIntro(); else start();
   }
+  // Developer skip (only with ?dev=<password> in the URL; see build.mjs).
+  const devPw = new URLSearchParams(location.search).get("dev");
+  if (devPw && HUNT.devLock) {
+    $("dev-row").hidden = false;
+    $("devskip").addEventListener("click", async () => {
+      $("devskip").disabled = true;
+      const next = await tryUnlock(HUNT.devLock, devPw);
+      $("devskip").disabled = false;
+      if (!next) { $("devskip").textContent = "Dev: wrong password"; return; }
+      $("intro").hidden = true;
+      $("reset-row").hidden = false;
+      showStage(next, next.devIndex, true);
+    });
+  }
+
   $("reset").addEventListener("click", reset);
   $("restart").addEventListener("click", reset);
   $("start").addEventListener("click", start);

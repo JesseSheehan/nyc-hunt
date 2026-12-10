@@ -37,4 +37,27 @@ Commit and push `docs/stages.js` after rebuilding. GitHub Pages serves the `docs
 
 A stage can have several hints; the waiter button gives them out one per click.
 
+### Final puzzle (letter boxes)
+
+A stage with `"kind": "meta"` shows several questions answered in letter boxes, with one box circled per answer. Players copy the circled letters into the final word at the bottom. Only the final word is checked; the individual answers are never stored.
+
+```json
+{
+  "kind": "meta",
+  "question": "Intro text shown above the questions.",
+  "hints": [],
+  "items": [
+    { "question": "First question", "length": 5, "circle": 2 },
+    { "question": "Two-word answer", "length": [3, 5], "circle": 3 }
+  ],
+  "answers": ["Final word"]
+}
+```
+
+`length` is the number of letters (or a list, one number per word). `circle` is which letter is circled, counting from 1 across the whole answer. The final word's boxes match the first accepted answer's length.
+
+### Developer skip
+
+Set `"devPassword"` in `source/puzzles.json`, rebuild, then open the site with `?dev=<password>` on the end of the URL. A "Dev: skip to final puzzle" button appears. Without the password in the URL, nobody sees it, and the skip only unlocks with the right password.
+
 `intro` is the welcome screen shown before question 1 (first visit and after "Start over"). `finale` sets the screen shown after the last answer.

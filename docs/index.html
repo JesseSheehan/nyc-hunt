@@ -38,11 +38,17 @@
         <div class="reveals" id="reveals"></div>
       </section>
 
+      <section class="meta-items" id="meta" hidden></section>
+
       <form id="form" class="order" autocomplete="off">
-        <label for="answer">Your order</label>
-        <div class="order-row">
-          <input id="answer" name="answer" type="text" spellcheck="false" autocapitalize="off" required>
+        <label for="answer" id="order-label">Your order</label>
+        <div class="order-row" id="answer-row">
+          <input id="answer" name="answer" type="text" spellcheck="false" autocapitalize="off">
           <button type="submit" id="submit">Send it</button>
+        </div>
+        <div class="final-row" id="final-row" hidden>
+          <div class="boxes" id="final-boxes"></div>
+          <button type="submit" id="submit2">Send it</button>
         </div>
         <p class="feedback" id="feedback" role="status"></p>
       </form>
@@ -64,6 +70,7 @@
     </article>
 
     <p class="reset" id="reset-row"><button type="button" id="reset">Start over</button></p>
+    <p class="reset" id="dev-row" hidden><button type="button" id="devskip">Dev: skip to final puzzle</button></p>
   </main>
 
   <script src="stages.js"></script>
