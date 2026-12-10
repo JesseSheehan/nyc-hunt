@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NYC Scavenger Hunt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="table">
+    <article class="check" id="check" aria-live="polite">
+      <div class="perf" aria-hidden="true"></div>
+
+      <header class="check-head">
+        <p class="eyebrow">Guest Check</p>
+        <h1 id="title">NYC Scavenger Hunt</h1>
+        <p class="subtitle" id="subtitle"></p>
+        <dl class="meta">
+          <div><dt>Table</dt><dd>NYC</dd></div>
+          <div><dt>Check No.</dt><dd id="checkno">001</dd></div>
+          <div><dt>Course</dt><dd id="course">1 of 3</dd></div>
+        </dl>
+      </header>
+
+      <section class="ruled" id="stage">
+        <p class="question" id="question"></p>
+        <div class="reveals" id="reveals"></div>
+      </section>
+
+      <form id="form" class="order" autocomplete="off">
+        <label for="answer">Your order</label>
+        <div class="order-row">
+          <input id="answer" name="answer" type="text" spellcheck="false" autocapitalize="off" required>
+          <button type="submit" id="submit">Send it</button>
+        </div>
+        <p class="feedback" id="feedback" role="status"></p>
+      </form>
+
+      <footer class="check-foot">
+        <button type="button" class="hint-btn" id="hint">Ask the waiter <span>(hint)</span></button>
+        <span class="hint-count" id="hintcount"></span>
+      </footer>
+
+      <div class="stamp" id="stamp" aria-hidden="true">Order Up!</div>
+    </article>
+
+    <article class="check finale" id="finale" hidden>
+      <div class="perf" aria-hidden="true"></div>
+      <p class="eyebrow">Paid in Full</p>
+      <h1 id="finale-heading"></h1>
+      <p class="finale-text" id="finale-text"></p>
+      <button type="button" class="hint-btn" id="restart">Start over</button>
+    </article>
+
+    <p class="reset"><button type="button" id="reset">Start over</button></p>
+  </main>
+
+  <script src="stages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

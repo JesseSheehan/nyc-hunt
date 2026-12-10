@@ -1,0 +1,4 @@
+# Plaintext puzzle source contains the answers. Never commit it.
+source/
+node_modules/
+.DS_Store
