@@ -191,6 +191,23 @@ button { font: inherit; cursor: pointer; }
   to { opacity: .88; transform: translate(-50%, -50%) rotate(-14deg) scale(1); }
 }
 
+[hidden] { display: none !important; }
+
+.intro { text-align: center; }
+.intro-text {
+  font-size: 18px; line-height: 32px; text-align: left;
+  margin: 18px 0 22px; padding: 4px 2px;
+  background: repeating-linear-gradient(var(--paper-green) 0 31px, var(--rule) 31px 32px);
+}
+.start-btn {
+  font-family: "Oswald", sans-serif; font-weight: 700; font-size: 18px;
+  letter-spacing: .12em; text-transform: uppercase;
+  background: var(--red); color: #fff;
+  border: 0; padding: 12px 40px; border-radius: 3px;
+  box-shadow: 0 3px 0 #8a1b20;
+}
+.start-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8a1b20; }
+
 .finale { text-align: center; }
 .finale-text { font-size: 18px; line-height: 1.5; margin: 14px 0 22px; }
 

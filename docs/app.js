@@ -103,9 +103,10 @@
         }).join("")
       );
     },
-    // Swaps `find` in the question for `html` (can include <em>, <strong>, etc.).
+    // Swaps `find` in the question for `html`. Wrap the part to highlight in
+    // class="altered", e.g. cer<em class="altered">tin can</em>.
     replace(h) {
-      html = html.replace(h.find, `<span class="altered">${h.html}</span>`);
+      html = html.replace(h.find, h.html);
     },
   };
 
@@ -169,12 +170,36 @@
     showStage(payload, i, false);
   }
 
-  function reset() { clearProgress(); answers = []; showStage(HUNT.first, 0, true); }
+  function showIntro() {
+    $("check").hidden = true;
+    $("finale").hidden = true;
+    $("reset-row").hidden = true;
+    $("intro").hidden = false;
+  }
+
+  function start() {
+    $("intro").hidden = true;
+    $("reset-row").hidden = false;
+    showStage(HUNT.first, 0, true);
+    $("answer").focus();
+  }
+
+  function reset() {
+    clearProgress();
+    answers = [];
+    if (HUNT.intro) showIntro(); else start();
+  }
   $("reset").addEventListener("click", reset);
   $("restart").addEventListener("click", reset);
+  $("start").addEventListener("click", start);
 
   document.title = HUNT.title;
   $("title").textContent = HUNT.title;
+  $("intro-title").textContent = HUNT.title;
   $("subtitle").textContent = HUNT.subtitle || "";
-  restore();
+  $("intro-text").textContent = HUNT.intro || "";
+
+  // First visit shows the intro; returning players resume where they left off.
+  if (HUNT.intro && loadProgress().length === 0) showIntro();
+  else restore();
 })();

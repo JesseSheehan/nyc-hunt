@@ -11,7 +11,15 @@
 </head>
 <body>
   <main class="table">
-    <article class="check" id="check" aria-live="polite">
+    <article class="check intro" id="intro" hidden>
+      <div class="perf" aria-hidden="true"></div>
+      <p class="eyebrow">You're Invited</p>
+      <h1 id="intro-title"></h1>
+      <p class="intro-text" id="intro-text"></p>
+      <button type="button" class="start-btn" id="start">Start</button>
+    </article>
+
+    <article class="check" id="check" aria-live="polite" hidden>
       <div class="perf" aria-hidden="true"></div>
 
       <header class="check-head">
@@ -55,7 +63,7 @@
       <button type="button" class="hint-btn" id="restart">Start over</button>
     </article>
 
-    <p class="reset"><button type="button" id="reset">Start over</button></p>
+    <p class="reset" id="reset-row"><button type="button" id="reset">Start over</button></p>
   </main>
 
   <script src="stages.js"></script>

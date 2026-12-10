@@ -33,8 +33,8 @@ Commit and push `docs/stages.js` after rebuilding. GitHub Pages serves the `docs
 |---|---|---|
 | `reveal` | `text` | Adds a new handwritten line under the question |
 | `rainbow` | `word`, `colors` | Colors each letter of `word` in sequence (named colors or hex) |
-| `replace` | `find`, `html` | Swaps an exact phrase in the question for new HTML (e.g. `cer<em>tin can</em>`) |
+| `replace` | `find`, `html` | Swaps an exact phrase in the question for new HTML. Wrap the part to highlight in `class="altered"`, e.g. `cer<em class="altered">tin can</em>` |
 
 A stage can have several hints; the waiter button gives them out one per click.
 
-`finale` sets the screen shown after the last answer.
+`intro` is the welcome screen shown before question 1 (first visit and after "Start over"). `finale` sets the screen shown after the last answer.

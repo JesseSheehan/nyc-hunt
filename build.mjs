@@ -61,6 +61,7 @@ for (let i = 0; i < stages.length; i++) {
 const out = {
   title: src.title,
   subtitle: src.subtitle,
+  intro: src.intro || "",
   total: stages.length,
   first: { kind: "stage", ...publicPart(stages[0]) },
   locks,
