@@ -329,6 +329,7 @@
   $("title").textContent = HUNT.title;
   $("intro-title").textContent = HUNT.title;
   $("subtitle").textContent = HUNT.subtitle || "";
+  $("subtitle").hidden = !HUNT.subtitle;
   $("intro-text").textContent = HUNT.intro || "";
 
   // First visit shows the intro; returning players resume where they left off.
