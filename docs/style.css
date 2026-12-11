@@ -242,6 +242,15 @@ button { font: inherit; cursor: pointer; }
 .start-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8a1b20; }
 
 .finale { text-align: center; }
+.finale-list-title {
+  display: block; margin: 26px 0 8px; padding-top: 16px; border-top: 1px dashed var(--muted);
+  font-family: "Oswald", sans-serif; font-weight: 700; font-size: 13px;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--green);
+}
+.finale-list { list-style: none; margin: 0; padding: 0; text-align: left; font-size: 16px; line-height: 1.4; }
+.finale-list li { padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.finale-list li:last-child { border-bottom: 0; }
+.finale-list a { color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .finale-text { font-size: 18px; line-height: 1.5; margin: 14px 0 22px; }
 
 .reset { margin: 22px 0 0; }

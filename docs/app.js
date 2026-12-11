@@ -169,6 +169,7 @@
     $("answer").value = "";
     $("finale").hidden = true;
     $("check").hidden = false;
+    $("reset-row").hidden = false;
     setMode(!!payload.metaKind);
     if (payload.metaKind) renderMeta();
     render();
@@ -181,6 +182,7 @@
 
   function showFinale(payload) {
     $("check").hidden = true;
+    $("reset-row").hidden = true;
     $("finale-heading").textContent = payload.heading || "";
     $("finale-text").innerHTML = payload.text || "";
     $("finale").hidden = false;
