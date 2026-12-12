@@ -154,7 +154,7 @@
     $("meta").hidden = !isMeta;
     $("answer-row").hidden = isMeta;
     $("final-row").hidden = !isMeta;
-    $("order-label").textContent = isMeta ? "Final answer" : "Your order";
+    $("order-label").textContent = isMeta ? "Final answer" : "Your answer";
     $("order-label").htmlFor = isMeta ? "" : "answer";
   }
 
